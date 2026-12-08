@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* ============================================================
+   THEME COLORS & FONTS  (edit here to restyle the whole site)
+   These become Tailwind classes, e.g. bg-bg, text-neon, border-violet
+   ============================================================ */
+@theme {
+  --color-bg: #050505;
+  --color-bg2: #0d0d0d;
+  --color-neon: #39ff88;
+  --color-violet: #a855f7;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* keeps section titles visible below the sticky navbar */
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: #e5e7eb;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(57, 255, 136, 0.3);
+  color: #fff;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--color-bg); }
+::-webkit-scrollbar-thumb { background: #222; border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: var(--color-neon); }
+
+/* Glassmorphism card with soft glowing border */
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.glass:hover {
+  border-color: rgba(57, 255, 136, 0.35);
+  box-shadow: 0 0 30px -8px rgba(57, 255, 136, 0.25), 0 0 40px -12px rgba(168, 85, 247, 0.25);
+}
+
+/* Gradient text (neon green -> purple) */
+.gradient-text {
+  background: linear-gradient(90deg, #39ff88, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Subtle grid background used in the hero */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+/* Blinking cursor for the typing text */
+.cursor::after {
+  content: "|";
+  margin-left: 2px;
+  color: var(--color-neon);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
