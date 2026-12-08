@@ -1,5 +1,5 @@
 {
-  "homepage":"https://sastikwd20.github.io/swastik-portfolio",
+  "homepage": "https://swastikwd20.github.io/swastik-portfolio",
   "name": "portfolio",
   "private": true,
   "version": "0.0.0",
@@ -10,7 +10,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "predeploy":"npm run build",
-    "deploy": "gh-pages -d dist"
+    "deploy": "gh-pages -d dist -r https://github.com/swastikwd20/swastik-portfolio.git"
   },
   "dependencies": {
     "framer-motion": "^14.14.0",
